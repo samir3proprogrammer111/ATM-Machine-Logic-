@@ -1,0 +1,102 @@
+import java.util.Scanner;
+class Customer{
+ Scanner scanner = new Scanner(System.in);
+
+    float balance;
+    int PIN = 1234;
+
+    public void checkPin(){
+
+        System.out.println("enter your Pin : ");
+       
+        int pin  = scanner.nextInt();
+
+        if(PIN == pin){
+            System.out.println("Pin Entered Successfully!");
+            Menu();
+
+        }
+        else{
+            System.out.println("Invalid Pin! please Enter the valid Pin");
+        }
+
+       
+        
+    }
+     public void Menu(){
+            System.out.println("---our services---");
+            System.out.println("1.Check A/c Balance");
+            System.out.println("2.Withdraw Money");
+            System.out.println("3.deposit  balance");
+            System.out.println("4.Exit");
+
+            System.out.println("select the following for services");
+           
+        int opt =  scanner.nextInt();
+        if(opt == 1){
+checkBalance();
+
+        }
+        else if(opt == 2){
+            WithdrawMoney();
+        }
+        else if(opt == 2){
+
+        }
+        else if (opt == 3){
+           depoditMoney(); 
+        }
+        else if(opt == 4){
+            Exit();
+        }
+
+        }
+
+        
+    public void checkBalance(){
+        System.out.println("your Balance is  : " + balance);
+        Menu();
+
+    }
+    public void WithdrawMoney(){
+
+        System.out.println("Enter an amount to withdraw");
+        float Withdraw  = scanner.nextFloat();
+
+        if(Withdraw > balance){
+            System.out.println("Insufficient Balance");
+            System.out.println("Please Enter the Valid Amount!");
+            Menu();
+        }
+           Withdraw = balance - Withdraw;
+           System.out.println(balance);
+
+
+    }
+public void depoditMoney(){
+    System.out.println("Enter the amount you want to deposit: ");
+    float dep = scanner.nextFloat();
+
+    dep = dep + balance;
+    System.out.println("Amount deposit successfully!");
+    System.out.println("Your Current Balance is :  " + dep);
+Menu();
+
+}
+   
+
+public void Exit(){
+System.out.println("Exit Successfully");
+}
+
+}
+
+
+public class  ATM{
+    public static void main(String[] args){
+        Customer obj = new Customer();
+        obj.checkPin();
+
+    }
+    
+}
